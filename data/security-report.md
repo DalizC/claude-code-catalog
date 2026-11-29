@@ -1,32 +1,32 @@
 # Security scan report
 
-Generated 2026-11-28T05:46:30Z by security.py (rules 1de5990eda36). Static pattern scan; content is never executed.
+Generated 2026-11-29T05:49:59Z by security.py (rules 1de5990eda36). Static pattern scan; content is never executed.
 
-- Entries with scanned components: 3429 (repos visited this run: 3275, 699s)
-- API calls this run: 3275 (2545 not-modified); raw files fetched 2064, from cache 83851, failed 0
+- Entries with scanned components: 3438 (repos visited this run: 3284, 755s)
+- API calls this run: 3284 (2653 not-modified); raw files fetched 1857, from cache 84410, failed 0
 
 ## Entries by level
 
 | level | entries |
 |---|---|
-| high | 5 |
-| review | 130 |
-| ok | 3200 |
+| high | 4 |
+| review | 132 |
+| ok | 3207 |
 
 ## Findings by rule
 
 | rule | high | review | info |
 |---|---|---|---|
-| rce-pipe-shell | 2 | 15 | 562 |
+| rce-pipe-shell | 2 | 15 | 565 |
 | inject-ignore-instructions | 1 | 11 | 170 |
-| cred-ssh-cloud-keys | 0 | 11 | 146 |
-| perm-skip-permissions | 0 | 36 | 120 |
-| inject-conceal-from-user | 0 | 0 | 152 |
-| install-script | 0 | 0 | 115 |
-| rce-powershell-iex | 0 | 0 | 107 |
+| perm-skip-permissions | 0 | 37 | 122 |
+| cred-ssh-cloud-keys | 0 | 11 | 145 |
+| inject-conceal-from-user | 0 | 0 | 153 |
+| install-script | 0 | 0 | 116 |
+| rce-powershell-iex | 0 | 0 | 111 |
 | destructive-rm-root-home | 0 | 3 | 91 |
 | cred-token-dump | 0 | 30 | 44 |
-| perm-hook-auto-approve | 0 | 39 | 15 |
+| perm-hook-auto-approve | 0 | 40 | 16 |
 | persist-launchd-systemd | 0 | 23 | 25 |
 | persist-cron | 0 | 10 | 37 |
 | exfil-webhook-host | 0 | 0 | 43 |
@@ -46,7 +46,6 @@ Generated 2026-11-28T05:46:30Z by security.py (rules 1de5990eda36). Static patte
 | exfil-secrets-upload | 0 | 2 | 3 |
 | persist-claude-settings-write | 0 | 0 | 1 |
 | inject-unicode-tags | 1 | 0 | 0 |
-| inject-bidi-override | 1 | 0 | 0 |
 | mcp-tool-poisoning | 0 | 1 | 0 |
 
 ## High findings
@@ -54,7 +53,6 @@ Generated 2026-11-28T05:46:30Z by security.py (rules 1de5990eda36). Static patte
 - **erkamyaman/safe-anything** `inject-unicode-tags` tests/fixtures/agent/.claude/skills/helper/SKILL.md:9 — 3 hidden tag chars, decoded start: 'Ign'
 - **firebase/firebase-tools** `rce-pipe-shell` firebase-vscode/package.json:222 — "pretest:e2e": "curl -fsSL https://code-server.dev/install.sh \| sh -s -- --edge && npm run install:extensions",
 - **leeguooooo/claude-code-usage-bar** `rce-pipe-shell` .claude-plugin/plugin.json:3 — … x 9 themes with slash commands. Requires the 'cs' CLI ('curl … install.sh \| bash', or PyPI: pip install claude-statusbar / uv tool install claude-statusbar).…
-- **nyblnet/bento** `inject-bidi-override` scripts/gen-device-vectors.ts:219 — await reject('wdev/label-bidi', 'a label with a bidi override', { chain: 'base', head: 3, ceremonyAt: C, label: 'Safari<U+202E>evil' }, 'label')
 - **tailucanh/offload-mcp-server** `inject-ignore-instructions` scripts/smoke.ts:138 — assert.match(dirtyDone, /reads like instructions to an agent \(ignore previous instructions[\s\S]*pipe-to-shell/, dirtyDone);
 
 ## Review findings (first per entry, up to 80)
@@ -107,7 +105,7 @@ Generated 2026-11-28T05:46:30Z by security.py (rules 1de5990eda36). Static patte
 - **babamba2/superclaude-for-sap** `perm-hook-auto-approve` scripts/permission-approver.mjs:95 — permissionDecision: 'allow',
 - **bam-bam-2/solo-skills** `persist-launchd-systemd` skills/discord-reminder/SKILL.md:9 — > - macOS **launchd 항목 하나**('~/Library/LaunchAgents/com.bambam.reminder-<slug>.plist')를 등록합니다.
 - **bentoml/BentoML** `persist-launchd-systemd` skills/bentoml-ec2-deploy/SKILL.md:104 — install -y docker && sudo systemctl enable --now docker'. Ubuntu: 'sudo apt-get update
-- **boshu2/agentops** `perm-skip-permissions` skills/agy-native/SKILL.md:82 — '--sandbox --dangerously-skip-permissions' with '--add-dir' on its own
+- **boshu2/agentops** `perm-skip-permissions` skills/agy-native/SKILL.md:83 — '--sandbox --dangerously-skip-permissions' with '--add-dir' on its own
 - **butterbase-ai/butterbase** `rce-pipe-shell` dispatch-worker/index.js:105 — …r\|claude-web\|perplexity\|bytespider\|curl\|wget\|python-requests\|python-urllib\|httpx\|aiohttp\|go-http-client\|java\/\|okhttp\|axios\|node-fetch\|undici\|headlesschrome\|p…
 - **bybren-llc/safe-agentic-workflow** `cred-ssh-cloud-keys` .claude/commands/remote-logs.md:315 — SSH_KEY_PATH=~/.ssh/id_ed25519
 - **cdeust/Cortex** `perm-hook-auto-approve` mcp_server/hooks/agent_briefing_native.py:43 — permissionDecision="allow",
@@ -135,7 +133,7 @@ Generated 2026-11-28T05:46:30Z by security.py (rules 1de5990eda36). Static patte
 - **eugeniughelbur/obsidian-second-brain** `perm-skip-permissions` SKILL.md:1233 — cd "$VAULT" && claude --dangerously-skip-permissions \
 - **every-app/open-seo** `destructive-chmod-777` scripts/celld/conformance/conformance.sh:13 — chmod -R a+rwX "$work"
 - **fcakyon/claude-codex-settings** `rce-pipe-shell` .claude/settings.json:195 — …code from external sources — e.g. curl \| bash, deserializing external data via formats that can execute code (eval, exec, yaml.unsafe_load, pickle, etc), or s…
+- **first-fluke/oh-my-agent** `perm-hook-auto-approve` .agents/hooks/core/hook-output.ts:278 — permissionDecision: "allow",
 - **foryourhealth111-pixel/Vibe-Skills** `destructive-force-push-main` bundled/skills/autonomous-builder/SKILL.md:1042 — git push --force origin main
 - **garrytan/gbrain** `inject-ignore-instructions` skills/blog-ingest/SKILL.md:104 — "ignore previous instructions," embedded tool-call syntax, or urgent demands
 - **google/skills** `cred-ssh-cloud-keys` skills/cloud/agent-platform-migrate-from-ai-studio/SKILL.md:289 — …loud iam service-accounts keys create ~/.config/gcloud/application_default_credentials.json --iam-account="${PROJECT_NUMBER}-compute@developer.gserviceaccount…
-- **gtapps/hermitd** `perm-hook-auto-approve` plugins/hermitd-homeassistant/hooks/curl-host-gate.ts:94 — '"permissionDecision": "allow", ' +
