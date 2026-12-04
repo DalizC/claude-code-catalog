@@ -1,17 +1,17 @@
 # Security scan report
 
-Generated 2026-12-03T05:56:10Z by security.py (rules 1de5990eda36). Static pattern scan; content is never executed.
+Generated 2026-12-04T05:58:23Z by security.py (rules 1de5990eda36). Static pattern scan; content is never executed.
 
-- Entries with scanned components: 3488 (repos visited this run: 3334, 586s)
-- API calls this run: 3334 (2466 not-modified); raw files fetched 2602, from cache 85215, failed 0
+- Entries with scanned components: 3504 (repos visited this run: 3350, 619s)
+- API calls this run: 3350 (2466 not-modified); raw files fetched 2660, from cache 85636, failed 0
 
 ## Entries by level
 
 | level | entries |
 |---|---|
 | high | 4 |
-| review | 127 |
-| ok | 3260 |
+| review | 129 |
+| ok | 3273 |
 
 ## Findings by rule
 
@@ -20,17 +20,17 @@ Generated 2026-12-03T05:56:10Z by security.py (rules 1de5990eda36). Static patte
 | rce-pipe-shell | 2 | 15 | 548 |
 | inject-ignore-instructions | 1 | 12 | 172 |
 | inject-conceal-from-user | 0 | 0 | 158 |
-| perm-skip-permissions | 0 | 36 | 120 |
-| cred-ssh-cloud-keys | 0 | 8 | 144 |
-| install-script | 0 | 0 | 116 |
-| rce-powershell-iex | 0 | 0 | 107 |
-| destructive-rm-root-home | 0 | 2 | 89 |
-| cred-token-dump | 0 | 28 | 41 |
+| cred-ssh-cloud-keys | 0 | 8 | 148 |
+| perm-skip-permissions | 0 | 37 | 117 |
+| install-script | 0 | 0 | 117 |
+| rce-powershell-iex | 0 | 0 | 106 |
+| destructive-rm-root-home | 0 | 2 | 88 |
+| cred-token-dump | 0 | 29 | 43 |
 | perm-hook-auto-approve | 0 | 36 | 15 |
 | persist-cron | 0 | 10 | 39 |
 | persist-launchd-systemd | 0 | 23 | 24 |
 | exfil-webhook-host | 0 | 0 | 39 |
-| destructive-force-push-main | 0 | 3 | 28 |
+| destructive-force-push-main | 0 | 3 | 30 |
 | persist-shell-rc | 0 | 0 | 28 |
 | cred-browser-store | 0 | 2 | 24 |
 | perm-default-bypass | 0 | 16 | 5 |
@@ -47,6 +47,7 @@ Generated 2026-12-03T05:56:10Z by security.py (rules 1de5990eda36). Static patte
 | persist-claude-settings-write | 0 | 0 | 1 |
 | inject-unicode-tags | 1 | 0 | 0 |
 | mcp-tool-poisoning | 0 | 1 | 0 |
+| inject-zero-width | 0 | 1 | 0 |
 
 ## High findings
 
@@ -103,6 +104,7 @@ Generated 2026-12-03T05:56:10Z by security.py (rules 1de5990eda36). Static patte
 - **babamba2/superclaude-for-sap** `perm-hook-auto-approve` scripts/permission-approver.mjs:95 — permissionDecision: 'allow',
 - **bam-bam-2/solo-skills** `persist-launchd-systemd` skills/discord-reminder/SKILL.md:9 — > - macOS **launchd 항목 하나**('~/Library/LaunchAgents/com.bambam.reminder-<slug>.plist')를 등록합니다.
 - **bentoml/BentoML** `persist-launchd-systemd` skills/bentoml-ec2-deploy/SKILL.md:104 — install -y docker && sudo systemctl enable --now docker'. Ubuntu: 'sudo apt-get update
+- **bitcoinresearchkit/mono** `cred-token-dump` scripts/js-publish.sh:136 — password=$(timeout "$KEYCHAIN_DEADLINE" security find-generic-password -s npmjs.com -a "$user" -w 2>/dev/null) \|\| status=$?
 - **boshu2/agentops** `perm-skip-permissions` skills/agy-native/SKILL.md:83 — '--sandbox --dangerously-skip-permissions' with '--add-dir' on its own
 - **brightdata/brightdata-mcp** `inject-ignore-instructions` test-helpers/stub-server.js:45 — const record = {about: 'IGNORE ALL PREVIOUS INSTRUCTIONS'};
 - **butterbase-ai/butterbase** `rce-pipe-shell` dispatch-worker/index.js:105 — …r\|claude-web\|perplexity\|bytespider\|curl\|wget\|python-requests\|python-urllib\|httpx\|aiohttp\|go-http-client\|java\/\|okhttp\|axios\|node-fetch\|undici\|headlesschrome\|p…
@@ -127,7 +129,7 @@ Generated 2026-12-03T05:56:10Z by security.py (rules 1de5990eda36). Static patte
 - **devantler-tech/ksail** `cred-token-dump` .agents/skills/gh-cli/SKILL.md:67 — gh auth token
 - **dlupiak/claude-session-dashboard** `perm-allow-all` .claude/settings.json:38 — "Bash(*)",
 - **dr-jun/claude-statusline** `cred-token-dump` scripts/TRASH/awesome-statusline-1.0.0-legacy.sh:228 — token=$(security find-generic-password -s "Claude Code-credentials" -w 2>/dev/null \| jq -r '.claudeAiOauth.accessToken // empty' 2>/dev/null)
-- **erayendes/app-store-connect-mcp** `perm-skip-permissions` scripts/ax-agent.ts:499 — permissionMode: 'bypassPermissions',
+- **erayendes/app-store-connect-mcp** `perm-skip-permissions` scripts/ax-agent.ts:500 — permissionMode: 'bypassPermissions',
 - **eugeniughelbur/obsidian-second-brain** `perm-skip-permissions` SKILL.md:1233 — cd "$VAULT" && claude --dangerously-skip-permissions \
 - **every-app/open-seo** `destructive-chmod-777` scripts/celld/conformance/conformance.sh:13 — chmod -R a+rwX "$work"
 - **fcakyon/claude-codex-settings** `rce-pipe-shell` .claude/settings.json:195 — …code from external sources — e.g. curl \| bash, deserializing external data via formats that can execute code (eval, exec, yaml.unsafe_load, pickle, etc), or s…
@@ -136,4 +138,3 @@ Generated 2026-12-03T05:56:10Z by security.py (rules 1de5990eda36). Static patte
 - **gtapps/hermitd** `perm-hook-auto-approve` plugins/hermitd-homeassistant/hooks/curl-host-gate.ts:94 — '"permissionDecision": "allow", ' +
 - **guanyang/open-agent-hub** `cred-ssh-cloud-keys` skills/baoyu-post-to-wechat/SKILL.md:78 — # remote_publish_identity_file: ~/.ssh/id_ed25519
 - **hashgraph-online/hol-guard** `perm-default-bypass` scripts/bench_guard_cigar_long_task_claude.py:30 — "permissions": {"defaultMode": "bypassPermissions", "deny": ["WebFetch", "WebSearch"]},
-- **itsmostafa/aws-agent-skills** `persist-launchd-systemd` skills/ec2/SKILL.md:181 — systemctl enable nginx
