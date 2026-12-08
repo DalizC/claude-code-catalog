@@ -1,47 +1,47 @@
 # Security scan report
 
-Generated 2026-12-07T05:59:08Z by security.py (rules 1de5990eda36). Static pattern scan; content is never executed.
+Generated 2026-12-08T05:54:43Z by security.py (rules 1de5990eda36). Static pattern scan; content is never executed.
 
-- Entries with scanned components: 3531 (repos visited this run: 3374, 645s)
-- API calls this run: 3377 (2630 not-modified); raw files fetched 2346, from cache 86769, failed 0
+- Entries with scanned components: 3549 (repos visited this run: 1166, 296s)
+- API calls this run: 1166 (266 not-modified); raw files fetched 2724, from cache 33992, failed 0
 
 ## Entries by level
 
 | level | entries |
 |---|---|
 | high | 4 |
-| review | 131 |
-| ok | 3300 |
+| review | 132 |
+| ok | 3317 |
 
 ## Findings by rule
 
 | rule | high | review | info |
 |---|---|---|---|
-| rce-pipe-shell | 2 | 13 | 555 |
-| inject-ignore-instructions | 1 | 12 | 177 |
-| inject-conceal-from-user | 0 | 0 | 158 |
-| perm-skip-permissions | 0 | 35 | 120 |
-| cred-ssh-cloud-keys | 0 | 8 | 146 |
-| install-script | 0 | 0 | 122 |
-| rce-powershell-iex | 0 | 0 | 105 |
+| rce-pipe-shell | 2 | 13 | 561 |
+| inject-ignore-instructions | 1 | 13 | 184 |
+| inject-conceal-from-user | 0 | 0 | 161 |
+| cred-ssh-cloud-keys | 0 | 8 | 148 |
+| perm-skip-permissions | 0 | 35 | 119 |
+| install-script | 0 | 0 | 124 |
+| rce-powershell-iex | 0 | 0 | 113 |
 | destructive-rm-root-home | 0 | 2 | 91 |
 | cred-token-dump | 0 | 29 | 41 |
 | perm-hook-auto-approve | 0 | 37 | 16 |
 | persist-launchd-systemd | 0 | 27 | 25 |
-| persist-cron | 0 | 10 | 39 |
+| persist-cron | 0 | 11 | 39 |
 | exfil-webhook-host | 0 | 0 | 38 |
 | destructive-force-push-main | 0 | 3 | 31 |
+| cred-browser-store | 0 | 2 | 25 |
 | persist-shell-rc | 0 | 0 | 27 |
-| cred-browser-store | 0 | 2 | 24 |
 | perm-default-bypass | 0 | 16 | 7 |
-| obfusc-decode-exec | 0 | 10 | 8 |
+| obfusc-decode-exec | 0 | 10 | 9 |
 | perm-allow-all | 0 | 12 | 5 |
 | destructive-disk | 0 | 2 | 14 |
 | obfusc-blob | 0 | 3 | 12 |
 | destructive-chmod-777 | 0 | 1 | 12 |
 | exfil-reverse-shell | 0 | 0 | 7 |
+| mcp-tool-conceal | 0 | 0 | 7 |
 | rce-eval-download | 0 | 0 | 6 |
-| mcp-tool-conceal | 0 | 0 | 6 |
 | exfil-secrets-upload | 0 | 2 | 3 |
 | inject-html-comment | 0 | 1 | 4 |
 | persist-claude-settings-write | 0 | 0 | 1 |
@@ -135,6 +135,6 @@ Generated 2026-12-07T05:59:08Z by security.py (rules 1de5990eda36). Static patte
 - **every-app/open-seo** `destructive-chmod-777` scripts/celld/conformance/conformance.sh:13 — chmod -R a+rwX "$work"
 - **fcakyon/claude-codex-settings** `rce-pipe-shell` .claude/settings.json:196 — …code from external sources — e.g. curl \| bash, deserializing external data via formats that can execute code (eval, exec, yaml.unsafe_load, pickle, etc), or s…
 - **foryourhealth111-pixel/Vibe-Skills** `destructive-force-push-main` bundled/skills/autonomous-builder/SKILL.md:1042 — git push --force origin main
-- **garrytan/gbrain** `inject-ignore-instructions` skills/blog-ingest/SKILL.md:104 — "ignore previous instructions," embedded tool-call syntax, or urgent demands
+- **garrytan/gbrain** `inject-ignore-instructions` skills/blog-ingest/SKILL.md:103 — "ignore previous instructions," embedded tool-call syntax, or urgent demands
 - **gtapps/hermitd** `perm-hook-auto-approve` plugins/hermitd-homeassistant/hooks/curl-host-gate.ts:94 — '"permissionDecision": "allow", ' +
 - **guanyang/open-agent-hub** `cred-ssh-cloud-keys` skills/baoyu-post-to-wechat/SKILL.md:78 — # remote_publish_identity_file: ~/.ssh/id_ed25519
