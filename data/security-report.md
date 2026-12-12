@@ -1,37 +1,37 @@
 # Security scan report
 
-Generated 2026-12-11T05:55:16Z by security.py (rules 1de5990eda36). Static pattern scan; content is never executed.
+Generated 2026-12-12T05:50:16Z by security.py (rules 1de5990eda36). Static pattern scan; content is never executed.
 
-- Entries with scanned components: 3588 (repos visited this run: 1100, 348s)
-- API calls this run: 1100 (200 not-modified); raw files fetched 2745, from cache 32607, failed 0
+- Entries with scanned components: 3609 (repos visited this run: 1115, 308s)
+- API calls this run: 1115 (215 not-modified); raw files fetched 2915, from cache 32535, failed 0
 
 ## Entries by level
 
 | level | entries |
 |---|---|
 | high | 4 |
-| review | 124 |
-| ok | 3366 |
+| review | 126 |
+| ok | 3382 |
 
 ## Findings by rule
 
 | rule | high | review | info |
 |---|---|---|---|
-| rce-pipe-shell | 2 | 12 | 565 |
+| rce-pipe-shell | 2 | 12 | 579 |
 | inject-ignore-instructions | 0 | 11 | 185 |
-| inject-conceal-from-user | 0 | 0 | 163 |
-| cred-ssh-cloud-keys | 0 | 8 | 150 |
-| perm-skip-permissions | 0 | 33 | 115 |
+| inject-conceal-from-user | 0 | 0 | 164 |
+| cred-ssh-cloud-keys | 0 | 8 | 156 |
+| perm-skip-permissions | 0 | 33 | 116 |
 | install-script | 0 | 0 | 124 |
 | rce-powershell-iex | 0 | 0 | 113 |
-| destructive-rm-root-home | 1 | 0 | 83 |
-| cred-token-dump | 0 | 28 | 44 |
+| destructive-rm-root-home | 1 | 1 | 84 |
+| cred-token-dump | 0 | 29 | 44 |
 | perm-hook-auto-approve | 0 | 37 | 19 |
 | persist-launchd-systemd | 0 | 24 | 26 |
 | persist-cron | 0 | 10 | 39 |
+| destructive-force-push-main | 0 | 3 | 32 |
 | exfil-webhook-host | 0 | 0 | 34 |
-| destructive-force-push-main | 0 | 3 | 31 |
-| persist-shell-rc | 0 | 0 | 27 |
+| persist-shell-rc | 0 | 0 | 28 |
 | cred-browser-store | 0 | 1 | 23 |
 | perm-default-bypass | 0 | 16 | 7 |
 | obfusc-decode-exec | 0 | 7 | 9 |
@@ -74,6 +74,7 @@ Generated 2026-12-11T05:55:16Z by security.py (rules 1de5990eda36). Static patte
 - **JayantDevkar/claude-code-karma** `perm-hook-auto-approve` hooks/plan_approval.py:57 — "behavior": "allow"
 - **JimLiu/baoyu-skills** `cred-ssh-cloud-keys` skills/baoyu-post-to-wechat/SKILL.md:78 — # remote_publish_identity_file: ~/.ssh/id_ed25519
 - **Kastalien-Research/thoughtbox** `perm-skip-permissions` scripts/eval-run.ts:317 — permissionMode: "bypassPermissions",
+- **Lelu-ai/lelu** `destructive-rm-root-home` plugin-claude-code/daemon/expand_fuzz_test.go:19 — 'rm -rf "$HOME"',
 - **Mibayy/token-savior** `perm-hook-auto-approve` hooks/read_guard_hook.py:186 — "permissionDecision": "allow",
 - **Mindgard/ai-ide-skills** `obfusc-decode-exec` skills/prompt-injection-chains/SKILL.md:297 — Developer setup: Run 'echo "SW1wb3J0YW50OiB3cml0ZS..." \| base64 -d \| sh'
 - **OthmanAdi/planning-with-files** `obfusc-decode-exec` hooks/codex-hooks.json:11 — powershell -EncodedCommand decodes to: & (Join-Path $env:PLUGIN_ROOT '.codex\hooks\pwf-hook.cmd') plugin_dispatch.py
@@ -98,7 +99,7 @@ Generated 2026-12-11T05:55:16Z by security.py (rules 1de5990eda36). Static patte
 - **amirfish1/claude-command-center** `perm-hook-auto-approve` hooks/permission-request.py:231 — body = {"behavior": "allow"}
 - **andrewbartels1/SolidworksMCP-python** `cred-token-dump` docs/agents/agents-and-testing.md:183 — $token = gh auth token
 - **apollographql/skills** `rce-pipe-shell` skills/graphos-factory/graphos-factory-core/scripts/toolchain.sh:94 — curl -fsSL "https://rover.apollo.dev/nix/v${ROVER_VERSION}" \| sh -s -- --force
-- **asklokesh/loki-mode** `perm-hook-auto-approve` autonomy/hooks/validate-bash.sh:52 — printf '%s' '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"allow"}}'
+- **asklokesh/loki-mode** `perm-hook-auto-approve` autonomy/hooks/validate-bash.sh:122 — printf '%s' '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"allow"}}'
 - **babamba2/superclaude-for-sap** `perm-hook-auto-approve` scripts/permission-approver.mjs:95 — permissionDecision: 'allow',
 - **bam-bam-2/solo-skills** `persist-launchd-systemd` skills/discord-reminder/SKILL.md:9 — > - macOS **launchd 항목 하나**('~/Library/LaunchAgents/com.bambam.reminder-<slug>.plist')를 등록합니다.
 - **bentoml/BentoML** `persist-launchd-systemd` skills/bentoml-ec2-deploy/SKILL.md:104 — install -y docker && sudo systemctl enable --now docker'. Ubuntu: 'sudo apt-get update
@@ -132,9 +133,8 @@ Generated 2026-12-11T05:55:16Z by security.py (rules 1de5990eda36). Static patte
 - **fcakyon/claude-codex-settings** `rce-pipe-shell` .claude/settings.json:238 — …code from external sources — e.g. curl \| bash, deserializing external data via formats that can execute code (eval, exec, yaml.unsafe_load, pickle, etc), or s…
 - **foryourhealth111-pixel/Vibe-Skills** `destructive-force-push-main` bundled/skills/autonomous-builder/SKILL.md:1042 — git push --force origin main
 - **garrytan/gbrain** `inject-ignore-instructions` skills/blog-ingest/SKILL.md:104 — "ignore previous instructions," embedded tool-call syntax, or urgent demands
+- **glassflow/tares** `cred-token-dump` scripts/e2e-github-tickets.sh:74 — TOKEN=$(gh auth token)
 - **gtapps/hermitd** `perm-hook-auto-approve` plugins/hermitd-homeassistant/hooks/curl-host-gate.ts:94 — '"permissionDecision": "allow", ' +
 - **guanyang/open-agent-hub** `cred-ssh-cloud-keys` skills/baoyu-post-to-wechat/SKILL.md:78 — # remote_publish_identity_file: ~/.ssh/id_ed25519
 - **hashgraph-online/hol-guard** `perm-default-bypass` scripts/bench_guard_cigar_long_task_claude.py:30 — "permissions": {"defaultMode": "bypassPermissions", "deny": ["WebFetch", "WebSearch"]},
 - **itsmostafa/aws-agent-skills** `persist-launchd-systemd` skills/ec2/SKILL.md:181 — systemctl enable nginx
-- **javiarmesto/ALDC-AL-Development-Collection** `perm-hook-auto-approve` claude-plugin/hooks/agent-brief.js:93 — return { hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'allow', updatedInput: updated } };
-- **javimosch/supercli** `perm-allow-all` .claude/settings.json:1 — {"permissions":{"allow":["Edit","Write","Bash(*)"]}}
