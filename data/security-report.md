@@ -1,9 +1,9 @@
 # Security scan report
 
-Generated 2026-12-13T05:50:53Z by security.py (rules 1de5990eda36). Static pattern scan; content is never executed.
+Generated 2026-12-14T05:51:28Z by security.py (rules 1de5990eda36). Static pattern scan; content is never executed.
 
-- Entries with scanned components: 3612 (repos visited this run: 3458, 756s)
-- API calls this run: 3458 (2684 not-modified); raw files fetched 2373, from cache 89476, failed 0
+- Entries with scanned components: 3615 (repos visited this run: 3461, 758s)
+- API calls this run: 3461 (2696 not-modified); raw files fetched 2289, from cache 89598, failed 0
 
 ## Entries by level
 
@@ -11,20 +11,20 @@ Generated 2026-12-13T05:50:53Z by security.py (rules 1de5990eda36). Static patte
 |---|---|
 | high | 4 |
 | review | 125 |
-| ok | 3387 |
+| ok | 3389 |
 
 ## Findings by rule
 
 | rule | high | review | info |
 |---|---|---|---|
-| rce-pipe-shell | 2 | 13 | 580 |
-| inject-ignore-instructions | 0 | 11 | 185 |
-| cred-ssh-cloud-keys | 0 | 8 | 155 |
-| inject-conceal-from-user | 0 | 0 | 162 |
-| perm-skip-permissions | 0 | 33 | 117 |
+| rce-pipe-shell | 2 | 13 | 576 |
+| inject-ignore-instructions | 0 | 11 | 186 |
+| inject-conceal-from-user | 0 | 0 | 163 |
+| cred-ssh-cloud-keys | 0 | 8 | 151 |
+| perm-skip-permissions | 0 | 33 | 118 |
 | install-script | 0 | 0 | 123 |
-| rce-powershell-iex | 0 | 0 | 113 |
-| destructive-rm-root-home | 1 | 0 | 84 |
+| rce-powershell-iex | 0 | 0 | 114 |
+| destructive-rm-root-home | 1 | 0 | 85 |
 | cred-token-dump | 0 | 29 | 42 |
 | persist-launchd-systemd | 0 | 25 | 31 |
 | perm-hook-auto-approve | 0 | 37 | 19 |
@@ -34,8 +34,8 @@ Generated 2026-12-13T05:50:53Z by security.py (rules 1de5990eda36). Static patte
 | persist-shell-rc | 0 | 0 | 28 |
 | cred-browser-store | 0 | 1 | 23 |
 | perm-default-bypass | 0 | 15 | 8 |
+| destructive-disk | 0 | 2 | 15 |
 | obfusc-decode-exec | 0 | 7 | 9 |
-| destructive-disk | 0 | 2 | 14 |
 | perm-allow-all | 0 | 10 | 5 |
 | destructive-chmod-777 | 0 | 1 | 12 |
 | obfusc-blob | 0 | 0 | 12 |
@@ -115,7 +115,7 @@ Generated 2026-12-13T05:50:53Z by security.py (rules 1de5990eda36). Static patte
 - **codefuturist/email-mcp** `persist-launchd-systemd` src/cli/scheduler.ts:140 — execSync('launchctl load "${LAUNCHD_PLIST}"', { stdio: 'pipe' });
 - **codegraph-ai/CodeGraph** `perm-hook-auto-approve` mcp-package/hooks/codegraph-pre-edit.ps1:108 — permissionDecision = 'allow'
 - **cortex-works/cortex-scout** `cred-browser-store` mcp-server/src/features/session_store.rs:209 — pub async fn inject_into_page(page: &chromiumoxide::Page, raw_cookies: &[serde_json::Value]) {
-- **cosmix/loom** `cred-ssh-cloud-keys` skills/loom-argocd/SKILL.md:517 — argocd repo add <url> --ssh-private-key-path ~/.ssh/id_rsa # or --username/--password
+- **cosmix/loom** `cred-ssh-cloud-keys` skills/loom-argocd/SKILL.md:514 — argocd repo add <url> --ssh-private-key-path ~/.ssh/id_rsa # or --username/--password
 - **crisandrews/ClawCode** `perm-skip-permissions` skills/messaging/SKILL.md:67 — claude --dangerously-load-development-channels plugin:whatsapp@claude-whatsapp --dangerously-skip-permissions
 - **cyanheads/clinicaltrialsgov-mcp-server** `cred-token-dump` package.json:65 — …h-mcp": "bunx mcp-publisher login github -token \"$(security find-generic-password -a \"$USER\" -s mcp-publisher-github-pat -w)\" && bunx mcp-publisher publis…
 - **cyanheads/mcp-ts-core** `cred-token-dump` package.json:205 — "publish-mcp": "mcp-publisher login github -token \"$(security find-generic-password -a \"$USER\" -s mcp-publisher-github-pat -w)\" && mcp-publisher publish"
