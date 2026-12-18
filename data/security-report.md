@@ -1,41 +1,41 @@
 # Security scan report
 
-Generated 2026-12-17T06:00:45Z by security.py (rules 1de5990eda36). Static pattern scan; content is never executed.
+Generated 2026-12-18T05:55:51Z by security.py (rules 1de5990eda36). Static pattern scan; content is never executed.
 
-- Entries with scanned components: 3669 (repos visited this run: 1150, 311s)
-- API calls this run: 1150 (250 not-modified); raw files fetched 2934, from cache 33758, failed 0
+- Entries with scanned components: 3688 (repos visited this run: 1118, 356s)
+- API calls this run: 1118 (218 not-modified); raw files fetched 2841, from cache 32220, failed 0
 
 ## Entries by level
 
 | level | entries |
 |---|---|
 | high | 5 |
-| review | 128 |
-| ok | 3438 |
+| review | 130 |
+| ok | 3449 |
 
 ## Findings by rule
 
 | rule | high | review | info |
 |---|---|---|---|
-| rce-pipe-shell | 2 | 16 | 569 |
+| rce-pipe-shell | 2 | 16 | 572 |
 | inject-ignore-instructions | 0 | 12 | 183 |
-| inject-conceal-from-user | 0 | 0 | 171 |
-| cred-ssh-cloud-keys | 0 | 8 | 150 |
-| perm-skip-permissions | 0 | 33 | 117 |
-| install-script | 0 | 0 | 124 |
+| inject-conceal-from-user | 0 | 0 | 167 |
+| cred-ssh-cloud-keys | 0 | 8 | 154 |
+| perm-skip-permissions | 0 | 35 | 119 |
+| install-script | 0 | 0 | 125 |
 | rce-powershell-iex | 0 | 0 | 108 |
-| destructive-rm-root-home | 1 | 0 | 81 |
+| destructive-rm-root-home | 1 | 1 | 81 |
 | cred-token-dump | 0 | 29 | 43 |
-| persist-launchd-systemd | 0 | 25 | 31 |
+| persist-launchd-systemd | 0 | 26 | 29 |
+| perm-hook-auto-approve | 0 | 40 | 12 |
 | persist-cron | 0 | 10 | 41 |
-| perm-hook-auto-approve | 0 | 39 | 12 |
 | destructive-force-push-main | 0 | 3 | 34 |
 | exfil-webhook-host | 0 | 0 | 35 |
 | persist-shell-rc | 0 | 0 | 28 |
 | cred-browser-store | 0 | 1 | 23 |
-| perm-default-bypass | 0 | 15 | 8 |
-| destructive-disk | 0 | 2 | 15 |
+| perm-default-bypass | 0 | 16 | 8 |
 | obfusc-decode-exec | 0 | 7 | 9 |
+| destructive-disk | 0 | 2 | 14 |
 | destructive-chmod-777 | 0 | 1 | 13 |
 | perm-allow-all | 0 | 9 | 5 |
 | obfusc-blob | 0 | 0 | 12 |
