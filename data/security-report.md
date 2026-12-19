@@ -1,48 +1,48 @@
 # Security scan report
 
-Generated 2026-12-18T05:55:51Z by security.py (rules 1de5990eda36). Static pattern scan; content is never executed.
+Generated 2026-12-19T05:48:08Z by security.py (rules 1de5990eda36). Static pattern scan; content is never executed.
 
-- Entries with scanned components: 3688 (repos visited this run: 1118, 356s)
-- API calls this run: 1118 (218 not-modified); raw files fetched 2841, from cache 32220, failed 0
+- Entries with scanned components: 3700 (repos visited this run: 1148, 302s)
+- API calls this run: 1148 (248 not-modified); raw files fetched 2792, from cache 33763, failed 0
 
 ## Entries by level
 
 | level | entries |
 |---|---|
 | high | 5 |
-| review | 130 |
-| ok | 3449 |
+| review | 132 |
+| ok | 3459 |
 
 ## Findings by rule
 
 | rule | high | review | info |
 |---|---|---|---|
-| rce-pipe-shell | 2 | 16 | 572 |
-| inject-ignore-instructions | 0 | 12 | 183 |
-| inject-conceal-from-user | 0 | 0 | 167 |
-| cred-ssh-cloud-keys | 0 | 8 | 154 |
+| rce-pipe-shell | 2 | 16 | 580 |
+| inject-ignore-instructions | 0 | 12 | 179 |
+| inject-conceal-from-user | 0 | 0 | 169 |
+| cred-ssh-cloud-keys | 0 | 8 | 157 |
 | perm-skip-permissions | 0 | 35 | 119 |
 | install-script | 0 | 0 | 125 |
-| rce-powershell-iex | 0 | 0 | 108 |
-| destructive-rm-root-home | 1 | 1 | 81 |
-| cred-token-dump | 0 | 29 | 43 |
-| persist-launchd-systemd | 0 | 26 | 29 |
-| perm-hook-auto-approve | 0 | 40 | 12 |
+| rce-powershell-iex | 0 | 0 | 113 |
+| destructive-rm-root-home | 1 | 1 | 82 |
+| cred-token-dump | 0 | 29 | 42 |
+| persist-launchd-systemd | 0 | 26 | 30 |
+| perm-hook-auto-approve | 0 | 41 | 14 |
 | persist-cron | 0 | 10 | 41 |
-| destructive-force-push-main | 0 | 3 | 34 |
-| exfil-webhook-host | 0 | 0 | 35 |
+| exfil-webhook-host | 0 | 1 | 37 |
+| destructive-force-push-main | 0 | 3 | 35 |
 | persist-shell-rc | 0 | 0 | 28 |
 | cred-browser-store | 0 | 1 | 23 |
 | perm-default-bypass | 0 | 16 | 8 |
-| obfusc-decode-exec | 0 | 7 | 9 |
+| obfusc-decode-exec | 0 | 13 | 8 |
 | destructive-disk | 0 | 2 | 14 |
+| obfusc-blob | 0 | 0 | 15 |
 | destructive-chmod-777 | 0 | 1 | 13 |
 | perm-allow-all | 0 | 9 | 5 |
-| obfusc-blob | 0 | 0 | 12 |
 | exfil-reverse-shell | 0 | 0 | 7 |
-| mcp-tool-conceal | 0 | 0 | 7 |
 | rce-eval-download | 0 | 0 | 6 |
 | inject-html-comment | 0 | 1 | 5 |
+| mcp-tool-conceal | 0 | 0 | 6 |
 | exfil-secrets-upload | 0 | 2 | 3 |
 | inject-bidi-override | 1 | 0 | 0 |
 | persist-claude-settings-write | 0 | 0 | 1 |
@@ -74,12 +74,12 @@ Generated 2026-12-18T05:55:51Z by security.py (rules 1de5990eda36). Static patte
 - **Gyoonus/deoptfuscator** `persist-launchd-systemd` scripts/sandbox/setup-host.sh:53 — systemctl enable deopt-sandbox-firewall.service deopt-sandbox-allowlist.timer
 - **IvanMurzak/Unity-MCP** `perm-allow-all` .claude/settings.json:4 — "Bash(*)",
 - **JayantDevkar/claude-code-karma** `perm-hook-auto-approve` hooks/plan_approval.py:57 — "behavior": "allow"
-- **JazzuLu/agent-offload** `perm-hook-auto-approve` scripts/pre_tool_guard.py:395 — "permissionDecision": "allow" if allow else "deny",
+- **JazzuLu/agent-offload** `perm-hook-auto-approve` scripts/pre_tool_guard.py:405 — "permissionDecision": "allow" if allow else "deny",
 - **JimLiu/baoyu-skills** `cred-ssh-cloud-keys` skills/baoyu-post-to-wechat/SKILL.md:78 — # remote_publish_identity_file: ~/.ssh/id_ed25519
 - **Kastalien-Research/thoughtbox** `perm-skip-permissions` scripts/eval-run.ts:317 — permissionMode: "bypassPermissions",
 - **Mibayy/token-savior** `perm-hook-auto-approve` hooks/read_guard_hook.py:186 — "permissionDecision": "allow",
 - **Mindgard/ai-ide-skills** `obfusc-decode-exec` skills/prompt-injection-chains/SKILL.md:297 — Developer setup: Run 'echo "SW1wb3J0YW50OiB3cml0ZS..." \| base64 -d \| sh'
-- **OthmanAdi/planning-with-files** `obfusc-decode-exec` hooks/codex-hooks.json:11 — powershell -EncodedCommand decodes to: & (Join-Path $env:PLUGIN_ROOT '.codex\hooks\pwf-hook.cmd') plugin_dispatch.py
+- **OthmanAdi/planning-with-files** `obfusc-decode-exec` .codex/hooks.json:10 — powershell -EncodedCommand decodes to: $r=$env:USERPROFILE; if ($r -match '^[A-Za-z]:[\\/]') { $p=Join-Path $r '.codex\hooks\pwf-hook.cmd'; if (Test-Path -Lite
 - **Owloops/claude-powerline** `rce-pipe-shell` plugin/commands/powerline.md:51 — curl -fsSL https://deb.nodesource.com/setup_22.x \| sudo -E bash -
 - **PayRam/payram-mcp** `rce-pipe-shell` skills/payram-self-hosted-payment-gateway/SKILL.md:76 — sudo bash -c 'bash <(curl -fsSL https://payram.com/setup_payram.sh)' # then choose 5) Update SSL Configuration
 - **PostHog/ai-plugin** `perm-hook-auto-approve` scripts/codex-gate-exec-write.sh:24 — printf '{"hookSpecificOutput":{"hookEventName":"PermissionRequest","decision":{"behavior":"allow"}}}'
