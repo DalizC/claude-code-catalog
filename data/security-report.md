@@ -1,41 +1,41 @@
 # Security scan report
 
-Generated 2026-12-24T05:53:10Z by security.py (rules 1de5990eda36). Static pattern scan; content is never executed.
+Generated 2026-12-25T06:03:54Z by security.py (rules 1de5990eda36). Static pattern scan; content is never executed.
 
-- Entries with scanned components: 3758 (repos visited this run: 1152, 305s)
-- API calls this run: 1152 (252 not-modified); raw files fetched 3026, from cache 32648, failed 0
+- Entries with scanned components: 3760 (repos visited this run: 1134, 340s)
+- API calls this run: 1134 (234 not-modified); raw files fetched 3296, from cache 31701, failed 0
 
 ## Entries by level
 
 | level | entries |
 |---|---|
 | high | 5 |
-| review | 130 |
-| ok | 3520 |
+| review | 131 |
+| ok | 3521 |
 
 ## Findings by rule
 
 | rule | high | review | info |
 |---|---|---|---|
-| rce-pipe-shell | 2 | 16 | 585 |
+| rce-pipe-shell | 2 | 16 | 586 |
 | inject-ignore-instructions | 0 | 12 | 179 |
-| inject-conceal-from-user | 0 | 0 | 170 |
-| perm-skip-permissions | 0 | 40 | 125 |
-| cred-ssh-cloud-keys | 0 | 8 | 154 |
+| inject-conceal-from-user | 0 | 0 | 171 |
+| cred-ssh-cloud-keys | 0 | 8 | 161 |
+| perm-skip-permissions | 0 | 40 | 123 |
 | install-script | 0 | 0 | 126 |
-| rce-powershell-iex | 0 | 0 | 124 |
-| destructive-rm-root-home | 1 | 1 | 81 |
-| cred-token-dump | 0 | 26 | 37 |
+| rce-powershell-iex | 0 | 0 | 126 |
+| destructive-rm-root-home | 1 | 1 | 82 |
+| cred-token-dump | 0 | 27 | 38 |
 | persist-launchd-systemd | 0 | 27 | 28 |
 | persist-cron | 0 | 10 | 41 |
 | perm-hook-auto-approve | 0 | 40 | 11 |
-| exfil-webhook-host | 0 | 0 | 38 |
 | destructive-force-push-main | 0 | 3 | 34 |
+| exfil-webhook-host | 0 | 0 | 35 |
 | persist-shell-rc | 0 | 0 | 28 |
 | cred-browser-store | 0 | 2 | 22 |
 | perm-default-bypass | 0 | 16 | 8 |
-| obfusc-decode-exec | 0 | 10 | 8 |
-| destructive-disk | 0 | 2 | 15 |
+| destructive-disk | 0 | 2 | 16 |
+| obfusc-decode-exec | 0 | 10 | 7 |
 | obfusc-blob | 0 | 0 | 15 |
 | perm-allow-all | 0 | 9 | 5 |
 | destructive-chmod-777 | 0 | 1 | 12 |
@@ -105,6 +105,7 @@ Generated 2026-12-24T05:53:10Z by security.py (rules 1de5990eda36). Static patte
 - **babamba2/superclaude-for-sap** `perm-hook-auto-approve` scripts/permission-approver.mjs:96 — permissionDecision: 'allow',
 - **bam-bam-2/solo-skills** `persist-launchd-systemd` skills/discord-reminder/SKILL.md:9 — > - macOS **launchd 항목 하나**('~/Library/LaunchAgents/com.bambam.reminder-<slug>.plist')를 등록합니다.
 - **bentoml/BentoML** `persist-launchd-systemd` skills/bentoml-ec2-deploy/SKILL.md:104 — install -y docker && sudo systemctl enable --now docker'. Ubuntu: 'sudo apt-get update
+- **bitvieworg/bitview** `cred-token-dump` scripts/js-publish.sh:184 — password=$(timeout "$KEYCHAIN_DEADLINE" security find-generic-password -s npmjs.com -a "$user" -w 2>/dev/null) \|\| status=$?
 - **boshu2/agentops** `perm-skip-permissions` skills/agy-native/SKILL.md:83 — '--sandbox --dangerously-skip-permissions' with '--add-dir' on its own
 - **butterbase-ai/butterbase** `rce-pipe-shell` dispatch-worker/index.js:105 — …r\|claude-web\|perplexity\|bytespider\|curl\|wget\|python-requests\|python-urllib\|httpx\|aiohttp\|go-http-client\|java\/\|okhttp\|axios\|node-fetch\|undici\|headlesschrome\|p…
 - **bybren-llc/safe-agentic-workflow** `cred-ssh-cloud-keys` .claude/commands/remote-logs.md:315 — SSH_KEY_PATH=~/.ssh/id_ed25519
@@ -139,4 +140,3 @@ Generated 2026-12-24T05:53:10Z by security.py (rules 1de5990eda36). Static patte
 - **huaweicloud/huaweicloud-devkit** `persist-launchd-systemd` plugins/huaweicloud-core/src/packs/huaweicloud-cli/skills/huawei-ecs/SKILL.md:122 — ssh -o StrictHostKeyChecking=accept-new -i <key> root@<eip> 'dnf install -y nginx && systemctl enable --now nginx'
 - **itsmostafa/aws-agent-skills** `persist-launchd-systemd` skills/ec2/SKILL.md:181 — systemctl enable nginx
 - **javiarmesto/ALDC-AL-Development-Collection** `perm-hook-auto-approve` claude-plugin/hooks/agent-brief.js:115 — return { hookSpecificOutput: { hookEventName:'PreToolUse', permissionDecision:'allow',
-- **javimosch/supercli** `perm-allow-all` .claude/settings.json:1 — {"permissions":{"allow":["Edit","Write","Bash(*)"]}}
