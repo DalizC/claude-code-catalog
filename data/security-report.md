@@ -1,39 +1,39 @@
 # Security scan report
 
-Generated 2026-12-27T05:49:32Z by security.py (rules 1de5990eda36). Static pattern scan; content is never executed.
+Generated 2026-12-28T06:01:25Z by security.py (rules 1de5990eda36). Static pattern scan; content is never executed.
 
-- Entries with scanned components: 3814 (repos visited this run: 3659, 649s)
-- API calls this run: 3659 (2781 not-modified); raw files fetched 3605, from cache 94263, failed 0
+- Entries with scanned components: 3812 (repos visited this run: 1120, 305s)
+- API calls this run: 1120 (220 not-modified); raw files fetched 2797, from cache 32758, failed 0
 
 ## Entries by level
 
 | level | entries |
 |---|---|
 | high | 5 |
-| review | 132 |
-| ok | 3562 |
+| review | 133 |
+| ok | 3559 |
 
 ## Findings by rule
 
 | rule | high | review | info |
 |---|---|---|---|
-| rce-pipe-shell | 2 | 16 | 591 |
-| inject-ignore-instructions | 0 | 12 | 173 |
-| inject-conceal-from-user | 0 | 0 | 173 |
-| cred-ssh-cloud-keys | 0 | 8 | 164 |
-| perm-skip-permissions | 0 | 41 | 129 |
-| rce-powershell-iex | 0 | 1 | 128 |
-| install-script | 0 | 0 | 128 |
+| rce-pipe-shell | 2 | 15 | 588 |
+| inject-ignore-instructions | 0 | 12 | 174 |
+| inject-conceal-from-user | 0 | 1 | 173 |
+| perm-skip-permissions | 0 | 40 | 129 |
+| cred-ssh-cloud-keys | 0 | 8 | 161 |
+| install-script | 0 | 0 | 127 |
+| rce-powershell-iex | 0 | 1 | 125 |
 | destructive-rm-root-home | 1 | 1 | 83 |
 | cred-token-dump | 0 | 25 | 40 |
-| persist-launchd-systemd | 0 | 26 | 32 |
+| persist-launchd-systemd | 0 | 27 | 32 |
+| perm-hook-auto-approve | 0 | 39 | 13 |
 | persist-cron | 0 | 10 | 40 |
-| perm-hook-auto-approve | 0 | 38 | 11 |
 | destructive-force-push-main | 0 | 3 | 33 |
 | exfil-webhook-host | 0 | 0 | 30 |
 | persist-shell-rc | 0 | 0 | 29 |
 | cred-browser-store | 0 | 2 | 22 |
-| perm-default-bypass | 0 | 16 | 8 |
+| perm-default-bypass | 0 | 16 | 6 |
 | obfusc-decode-exec | 0 | 10 | 7 |
 | destructive-disk | 0 | 2 | 14 |
 | obfusc-blob | 0 | 0 | 14 |
@@ -69,7 +69,6 @@ Generated 2026-12-27T05:49:32Z by security.py (rules 1de5990eda36). Static patte
 - **CrowdStrike/fusion-skills** `perm-skip-permissions` scripts/export-trigger-yaml.sh:123 — --dangerously-skip-permissions \
 - **Dicklesworthstone/agent_flywheel_clawdbot_skills_and_integrations** `persist-launchd-systemd` skills/wezterm/SKILL.md:254 — systemctl --user enable --now wezterm-mux-server
 - **EricTechPro/super-board** `perm-skip-permissions` skills/super-build/SKILL.md:120 — - 'cd' into worktree and exec 'claude -p --dangerously-skip-permissions --output-format stream-json --verbose --max-turns 250'
-- **Fergana-Labs/stash** `rce-pipe-shell` plugins/claude-plugin/scripts/ensure_cli.sh:74 — 'recorded. Reinstall with: bash -c "$(curl -fsSL https://joinstash.ai/install)"' >&2
 - **Gentleman-Programming/engram** `obfusc-decode-exec` plugin/codex/hooks/hooks.json:10 — powershell -EncodedCommand decodes to: $ProgressPreference = 'SilentlyContinue'; if ($env:PLUGIN_ROOT) { $scripts = Join-Path $env:PLUGIN_ROOT 'scripts'; & (Jo
 - **Gyoonus/deoptfuscator** `persist-launchd-systemd` scripts/sandbox/setup-host.sh:53 — systemctl enable deopt-sandbox-firewall.service deopt-sandbox-allowlist.timer
 - **IvanMurzak/Unity-MCP** `perm-allow-all` .claude/settings.json:4 — "Bash(*)",
@@ -122,7 +121,7 @@ Generated 2026-12-27T05:49:32Z by security.py (rules 1de5990eda36). Static patte
 - **crisandrews/ClawCode** `perm-skip-permissions` skills/messaging/SKILL.md:67 — claude --dangerously-load-development-channels plugin:whatsapp@claude-whatsapp --dangerously-skip-permissions
 - **cyanheads/clinicaltrialsgov-mcp-server** `cred-token-dump` package.json:65 — "publish-mcp": "mcp-publisher login github -token \"$(security find-generic-password -a \"$USER\" -s mcp-publisher-github-pat -w)\" && mcp-publisher publish"
 - **cyanheads/git-mcp-server** `cred-token-dump` package.json:41 — "publish-mcp": "mcp-publisher login github -token \"$(security find-generic-password -a \"$USER\" -s mcp-publisher-github-pat -w)\" && mcp-publisher publish",
-- **cyanheads/mcp-ts-core** `cred-token-dump` package.json:204 — "publish-mcp": "mcp-publisher login github -token \"$(security find-generic-password -a \"$USER\" -s mcp-publisher-github-pat -w)\" && mcp-publisher publish"
+- **cyanheads/mcp-ts-core** `cred-token-dump` package.json:203 — "publish-mcp": "mcp-publisher login github -token \"$(security find-generic-password -a \"$USER\" -s mcp-publisher-github-pat -w)\" && mcp-publisher publish"
 - **cyanheads/obsidian-mcp-server** `cred-token-dump` package.json:47 — "publish-mcp": "mcp-publisher login github -token \"$(security find-generic-password -a \"$USER\" -s mcp-publisher-github-pat -w)\" && mcp-publisher publish"
 - **cyanheads/pubmed-mcp-server** `cred-token-dump` package.json:45 — "publish-mcp": "mcp-publisher login github -token \"$(security find-generic-password -a \"$USER\" -s mcp-publisher-github-pat -w)\" && mcp-publisher publish",
 - **dailydotdev/daily** `cred-token-dump` skills/daily-dev-ask/SKILL.md:43 — security find-generic-password -a "$USER" -s "daily-dev-api" -w
@@ -130,6 +129,7 @@ Generated 2026-12-27T05:49:32Z by security.py (rules 1de5990eda36). Static patte
 - **datahub-project/datahub-skills** `perm-skip-permissions` skills/datahub-evals/SKILL.md:129 — tools nobody pre-authorised, and '--dangerously-skip-permissions' is not a way out — the
 - **dlupiak/claude-session-dashboard** `perm-allow-all` .claude/settings.json:38 — "Bash(*)",
 - **dr-jun/claude-statusline** `cred-token-dump` scripts/TRASH/awesome-statusline-1.0.0-legacy.sh:228 — token=$(security find-generic-password -s "Claude Code-credentials" -w 2>/dev/null \| jq -r '.claudeAiOauth.accessToken // empty' 2>/dev/null)
+- **emperorclaw/emperorclaw** `persist-launchd-systemd` clawhub/emperor-claw-os/scripts/install.sh:453 — systemctl --user enable "${SERVICE_NAME}.service" >/dev/null 2>&1 \|\| true
 - **erayendes/app-store-connect-mcp** `perm-skip-permissions` scripts/ax-agent.ts:500 — permissionMode: 'bypassPermissions',
 - **eugeniughelbur/obsidian-second-brain** `perm-skip-permissions` hooks/obsidian-bg-agent.sh:255 — claude --dangerously-skip-permissions --strict-mcp-config \
 - **every-app/open-seo** `destructive-chmod-777` scripts/celld/conformance/conformance.sh:13 — chmod -R a+rwX "$work"
